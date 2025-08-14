@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36327.8
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GestionCitasMedicas.Client", "GestionCitasMedicas.Client\GestionCitasMedicas.Client.csproj", "{B156942A-79B0-457E-8C08-E6CD79780E86}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GestionCitasMedicas.Server", "GestionCitasMedicas\GestionCitasMedicas.Server.csproj", "{046B0EB5-DBFA-71C1-0FF4-61B85A7C40FA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B156942A-79B0-457E-8C08-E6CD79780E86}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B156942A-79B0-457E-8C08-E6CD79780E86}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B156942A-79B0-457E-8C08-E6CD79780E86}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B156942A-79B0-457E-8C08-E6CD79780E86}.Release|Any CPU.Build.0 = Release|Any CPU
+		{046B0EB5-DBFA-71C1-0FF4-61B85A7C40FA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{046B0EB5-DBFA-71C1-0FF4-61B85A7C40FA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{046B0EB5-DBFA-71C1-0FF4-61B85A7C40FA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{046B0EB5-DBFA-71C1-0FF4-61B85A7C40FA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D32FD3BB-A6A3-4BE9-8EFB-9B5774388D4A}
+	EndGlobalSection
+EndGlobal
