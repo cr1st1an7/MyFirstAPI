@@ -1,25 +1,37 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using GestionCitasMedicas.Server.Models;
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace GestionCitasMedicas.Models
 {
+    [Table("Paciente")]
+    [Index(nameof(DNI), IsUnique = true)]
+    [Index(nameof(Email), IsUnique = true)]
     public class Paciente
     {
+        [Key]
         public int Id { get; set; }
 
-        [Required(ErrorMessage = "Este campo es obligatorio")]
+        [StringLength(100)]
         public string Nombre { get; set; }
 
-        [Required(ErrorMessage = "Este campo es obligatorio")]
+        [StringLength(100)]
         public string Apellido { get; set; }
 
-        [Required(ErrorMessage = "Este campo es obligatorio")]
+        [StringLength(15)]
         public string DNI { get; set; }
 
-        public string? CorreoElectronico { get; set; }
+        [StringLength(100)]
+        public string? Email { get; set; }
 
-        [Required(ErrorMessage = "Este campo es obligatorio")]
+        [StringLength(20)]
         public string Telefono { get; set; }
 
+        public int UsuarioId { get; set; }
+        public Usuario Usuario { get; set; }
+
         public ICollection<Cita> Citas { get; set; } = new List<Cita>();
+        public ICollection<Historial> Historiales { get; set; } = new List<Historial>();
     }
 }

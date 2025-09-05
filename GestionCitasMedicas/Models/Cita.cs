@@ -4,12 +4,17 @@ namespace GestionCitasMedicas.Models
 {
     public class Cita
     {
+        [Key]
         public int Id { get; set; }
 
-        public string? Descripcion { get; set; }
+        [StringLength(500)]
+        public string? Observaciones { get; set; }
 
-        [Required(ErrorMessage = "La fecha y hora son obligatorias")]
-        public DateTime FechaHora { get; set; }
+        [DataType(DataType.Date)]
+        public DateTime Fecha { get; set; }
+
+        [DataType(DataType.Time)]
+        public TimeSpan Hora { get; set; }
 
         public enum EstadoCita
         {
@@ -18,15 +23,12 @@ namespace GestionCitasMedicas.Models
             COMPLETADA
         }
 
-        [Required]
         public EstadoCita Estado { get; set; } = EstadoCita.PROGRAMADA;
 
-        
         public int PacienteId { get; set; }
-        public Paciente? Paciente { get; set; }
+        public Paciente Paciente { get; set; }
 
-        
         public int MedicoId { get; set; }
-        public Medico? Medico { get; set; }
+        public Medico Medico { get; set; }
     }
 }

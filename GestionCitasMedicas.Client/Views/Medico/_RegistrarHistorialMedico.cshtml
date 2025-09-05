@@ -1,0 +1,43 @@
+﻿@model GestionCitasMedicas.Client.Models.Historial.RegistrarHistorial
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+<div class="card shadow-sm p-4">
+    <h4 class="mb-4 text-primary">📝 Registrar Historial Médico</h4>
+
+    <form id="form-historial"
+          method="post"
+          data-controller="Medico"
+          data-action="RegistrarHistorial"
+          data-returnview="HistorialMedico"
+          onsubmit="enviarFormularioUnificado(event)">
+
+        <!-- MedicoId oculto -->
+        <input type="hidden" asp-for="MedicoId" value="@HttpContextAccessor.HttpContext.Session.GetString("MedicoId")" />
+
+        <div class="mb-3">
+            <label for="PacienteId" class="form-label fw-semibold">👤 Paciente</label>
+            <select asp-for="PacienteId" class="form-select" asp-items="ViewBag.Pacientes">
+                <option value="">Seleccione un paciente...</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Diagnostico" class="form-label fw-semibold">💬 Diagnóstico</label>
+            <textarea asp-for="Diagnostico" class="form-control" rows="3" placeholder="Describa el diagnóstico..." required></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Tratamiento" class="form-label fw-semibold">💊 Tratamiento</label>
+            <textarea asp-for="Tratamiento" class="form-control" rows="3" placeholder="Indique el tratamiento..." required></textarea>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+            <button type="submit" class="btn btn-success">💾 Guardar</button>
+            <button type="button" class="btn btn-outline-secondary"
+                    onclick="cargarVista('Medico', 'HistorialMedico')">
+                Cancelar
+            </button>
+        </div>
+    </form>
+</div>

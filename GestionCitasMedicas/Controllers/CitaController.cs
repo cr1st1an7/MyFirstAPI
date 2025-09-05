@@ -4,11 +4,11 @@ using GestionCitasMedicas.Server.DTOs.Cita;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace GestionCitasMedicas.Controllers
+namespace GestionCitasMedicas.Server.Controllers
 {
-    [Route("api/[Controller]")]
+    [Route("api/[controller]")]
     [ApiController]
-    public class CitaController : ControllerBase
+    public class CitaController : Controller
     {
         private readonly AplicacionDbContext _contexto;
         public CitaController(AplicacionDbContext contexto)
@@ -16,88 +16,79 @@ namespace GestionCitasMedicas.Controllers
             _contexto = contexto;
         }
 
-        [HttpGet("{id:int}")]
-        public async Task<IActionResult> GetCitaById(int id)
-        {
-            var cita = await _contexto.Citas
-                .Include(op=> op.Medico)
-                .Include(op => op.Paciente)
-                .FirstOrDefaultAsync(c => c.Id == id);
-
-            if (cita == null)
-            {
-                return NotFound();
-            }
-
-            return Ok(cita);
-        }
-
-        [HttpGet]
-        public async Task<IActionResult> GetAllCitas()
+        [HttpGet("Medico/{medicoId}")]
+        public async Task<IActionResult> GetCitasPorMedico(int medicoId)
         {
             var citas = await _contexto.Citas
-                .Include(op => op.Medico)
-                .Include(op => op.Paciente)
-                .OrderBy(c => c.FechaHora)
-                .Select(c => new CitaListaDTO
+                .Where(c => c.MedicoId == medicoId)
+                .Include(c => c.Paciente) 
+                .Select(c => new CitaDTO
                 {
-                    NombrePaciente = c.Paciente.Nombre,
-                    ApellidoPaciente = c.Paciente.Apellido,
-                    DNI = c.Paciente.DNI,
-                    Telefono = c.Paciente.Telefono,
-                    NombreMedicoConEspecialidad = c.Medico.Nombre + " (" + c.Medico.Especialidad + ")",
-                    FechaHora = c.FechaHora
-
+                    Id = c.Id,
+                    Paciente = c.Paciente.Nombre + " " + c.Paciente.Apellido,
+                    Fecha = c.Fecha.ToString("dd/MM/yyyy"),  
+                    Hora = c.Hora,      
+                    Estado = c.Estado.ToString(),
+                    Observaciones = c.Observaciones
                 })
                 .ToListAsync();
 
             return Ok(citas);
         }
 
-        [HttpPost]
-        public async Task<IActionResult> CreateCita(CitaCreateDTO citaCreateDTO)
+        [HttpGet("Paciente/{pacienteId}")]
+        public async Task<IActionResult> GetCitasPorPaciente(int pacienteId)
+        {
+            var paciente = await _contexto.Pacientes.FindAsync(pacienteId);
+            if (paciente == null)
+                return BadRequest($"No existe un paciente con Id = {pacienteId}");
+
+            var citas = await _contexto.Citas
+                .Where(c => c.PacienteId == pacienteId)
+                .Include(c => c.Medico)
+                .Select(c => new ListaCitasDTO
+                {
+                    Fecha = c.Fecha,
+                    Hora = c.Hora,
+                    Medico = c.Medico.NombreConEspecialidad,
+                    Estado = c.Estado.ToString()
+                })
+                .ToListAsync();
+
+            return Ok(citas);
+        }
+
+        [HttpPost("ReservarCita")]
+        public async Task<IActionResult> ReservarCita(RegistrarCitaDTO registrarCita)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            //Buscar si el paciente ya existe por DNI
-            var paciente = await _contexto.Pacientes
-                .FirstOrDefaultAsync(p => p.DNI == citaCreateDTO.DNI);
-
+            // Validar que el paciente exista
+            var paciente = await _contexto.Pacientes.FindAsync(registrarCita.PacienteId);
             if (paciente == null)
-            {
-                paciente = new Paciente()
-                {
-                    Nombre = citaCreateDTO.NombrePaciente,
-                    Apellido = citaCreateDTO.ApellidoPaciente,
-                    DNI = citaCreateDTO.DNI,
-                    CorreoElectronico = citaCreateDTO.CorreoElectronico,
-                    Telefono = citaCreateDTO.Telefono
-                };
+                return BadRequest($"No existe un paciente con Id = {registrarCita.PacienteId}");
 
-                _contexto.Pacientes.Add(paciente);
-                await _contexto.SaveChangesAsync();
-            }
+            // Validar que el médico exista
+            var medico = await _contexto.Medicos.FindAsync(registrarCita.MedicoId);
+            if (medico == null)
+                return BadRequest($"No existe un médico con Id = {registrarCita.MedicoId}");
 
-            var cita = new Cita()
+            // Crear la cita
+            var cita = new Cita
             {
-                PacienteId = paciente.Id,
-                MedicoId = citaCreateDTO.MedicoId,
-                Descripcion = citaCreateDTO.Descripcion,
-                FechaHora = citaCreateDTO.FechaHora,
+                MedicoId = registrarCita.MedicoId,
+                PacienteId = registrarCita.PacienteId,
+                Fecha = registrarCita.Fecha,
+                Hora = registrarCita.Hora,
+                Observaciones = registrarCita.Observaciones,
                 Estado = Cita.EstadoCita.PROGRAMADA
             };
 
             _contexto.Citas.Add(cita);
             await _contexto.SaveChangesAsync();
 
-            return Ok(new
-            {
-                cita.Id,
-                cita.Descripcion,
-                cita.FechaHora,
-                cita.Estado
-            });
+            return Ok("Cita reservada correctamente");
         }
     }
 }

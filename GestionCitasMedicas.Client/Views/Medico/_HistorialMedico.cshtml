@@ -1,0 +1,42 @@
+﻿@model IEnumerable<GestionCitasMedicas.Client.Models.Historial.Historial>
+
+<div class="card shadow-sm p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="text-primary">🧾 Historial Médico</h4>
+        <button class="btn btn-outline-success btn-sm"
+                onclick="cargarVista('Medico', 'RegistrarHistorial')">
+            ➕ Nuevo Registro
+        </button>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">Aún no has registrado ningún historial.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>📅 Fecha</th>
+                        <th>👤 Paciente</th>
+                        <th>💬 Diagnóstico</th>
+                        <th>💊 Tratamiento</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var h in Model)
+                    {
+                        <tr>
+                            <td>@h.Fecha.ToString("dd/MM/yyyy")</td>
+                            <td>@h.Paciente</td>
+                            <td>@h.Diagnostico</td>
+                            <td>@h.Tratamiento</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

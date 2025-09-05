@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Panel del Administrador";
+}
+
+<div class="d-flex min-vh-100">
+    <!-- Menú lateral -->
+    <div class="col-md-3 bg-light dark-mode-sidebar d-flex flex-column justify-content-between p-3 border-end">
+        <div>
+            <h5 class="mb-4 text-primary">Panel Admin</h5>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a href="#"
+                       class="nav-link text-dark dark-mode-text nav-hover"
+                       onclick="cargarVista('Admin', 'UsuariosParcial')">👤 Usuarios</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#"
+                       class="nav-link text-dark dark-mode-text nav-hover"
+                       onclick="cargarVista('Admin', 'MedicosParcial')">🩺 Médicos</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#"
+                       class="nav-link text-dark dark-mode-text nav-hover"
+                       onclick="cargarVista('Admin', 'PacientesParcial')">👥 Pacientes</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Botón de cerrar sesión -->
+        <div class="mt-3">
+            <a asp-controller="Auth" asp-action="Logout" class="btn btn-danger w-100">
+                🔒 Cerrar sesión
+            </a>
+        </div>
+    </div>
+
+    <!-- Contenido dinámico -->
+    <div class="col-md-9 p-4 bg-white dark-mode-main" id="contenido-dinamico">
+        <h4 class="mb-3">👋 Bienvenido al panel del administrador</h4>
+        <p>Selecciona una opción del menú para comenzar.</p>
+    </div>
+</div>

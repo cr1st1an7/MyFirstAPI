@@ -1,0 +1,43 @@
+﻿@using GestionCitasMedicas.Client.Models.Auth
+@model LoginRequest
+
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+}
+
+<div class="container mt-5 d-flex justify-content-center">
+    <div class="card shadow-lg p-4" style="width: 400px; border-radius: 15px;">
+        <h2 class="text-center mb-4">Iniciar Sesión</h2>
+
+        @if (ViewBag.Mensaje != null)
+        {
+            <div class="alert alert-danger text-center">
+                @ViewBag.Mensaje
+            </div>
+        }
+
+        <form asp-action="Login" method="post">
+            <div class="form-group mb-3">
+                <label asp-for="Usuario" class="form-label"></label>
+                <input asp-for="Usuario" class="form-control" placeholder="Ingresa tu usuario" />
+                <span asp-validation-for="Usuario" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Contraseña" class="form-label"></label>
+                <input asp-for="Contraseña" type="password" class="form-control" placeholder="Ingresa tu contraseña" />
+                <span asp-validation-for="Contraseña" class="text-danger"></span>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg" style="border-radius: 10px;">
+                    Ingresar
+                </button>
+            </div>
+        </form>
+
+        <div class="text-center mt-2">
+            <a asp-action="Register" asp-controller="Auth">¿Eres nuevo? Regístrate como paciente</a>
+        </div>
+    </div>
+</div>

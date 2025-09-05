@@ -1,0 +1,50 @@
+﻿@model GestionCitasMedicas.Client.Models.Pacientes.ActualizarPerfilPaciente
+
+<div class="card shadow-sm p-4">
+    <h4 class="mb-4 text-primary">👤 Mi Perfil</h4>
+
+    @* Mensaje de éxito o error *@
+    @if (ViewBag.Mensaje != null)
+    {
+        <div class="alert alert-success">
+            @ViewBag.Mensaje
+        </div>
+    }
+
+    <form id="form-perfil-paciente"
+          method="post"
+          data-controller="Paciente"
+          data-action="ActualizarPerfil"
+          data-returnview="PerfilPaciente"
+          onsubmit="enviarFormularioUnificado(event)">
+
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3">
+            <label asp-for="Nombre" class="form-label"></label>
+            <input asp-for="Nombre" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Apellido" class="form-label"></label>
+            <input asp-for="Apellido" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Dni" class="form-label"></label>
+            <input asp-for="Dni" class="form-control" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Telefono" class="form-label"></label>
+            <input asp-for="Telefono" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">💾 Guardar cambios</button>
+    </form>
+</div>
